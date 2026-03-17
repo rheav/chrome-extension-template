@@ -8,10 +8,10 @@ export default defineManifest({
   default_locale: 'en',
 
   permissions: ['sidePanel', 'scripting', 'activeTab', 'tabs', 'storage'],
+  host_permissions: ['<all_urls>'],
 
   // Optional permissions — uncomment as needed per project:
   // permissions: ['webRequest', 'downloads', 'offscreen', 'contextMenus', 'alarms'],
-  // host_permissions: ['<all_urls>'],
 
   action: {
     default_title: 'Open Side Panel',
@@ -42,16 +42,16 @@ export default defineManifest({
   content_scripts: [
     {
       // MAIN world — network interception (fetch/XHR monkey-patching)
-      // Replace matches with your target site(s)
-      matches: ['https://example.com/*'],
+      // Change to specific URLs to limit scope (e.g., 'https://example.com/*')
+      matches: ['<all_urls>'],
       js: ['src/content/main-world.js'],
       world: 'MAIN',
       run_at: 'document_start',
     },
     {
       // ISOLATED world — DOM reading + bridge to background
-      // Replace matches with your target site(s)
-      matches: ['https://example.com/*'],
+      // Change to specific URLs to limit scope (e.g., 'https://example.com/*')
+      matches: ['<all_urls>'],
       js: ['src/content/isolated-world.js'],
       run_at: 'document_idle',
     },
