@@ -43,6 +43,12 @@ export default defineConfig({
     },
   },
 
+  server: {
+    cors: {
+      origin: [/chrome-extension:\/\//],
+    },
+  },
+
   test: {
     globals: true,
     environment: 'jsdom',
