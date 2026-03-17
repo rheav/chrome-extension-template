@@ -1,0 +1,18 @@
+{
+  "extension_name": {
+    "message": "Extension Template"
+  },
+  "extension_description": {
+    "message": "A Chrome extension boilerplate with sidepanel, network interception, and DOM tools."
+  },
+  "example_greeting": {
+    "message": "Hello, $USER$!",
+    "description": "Example showing placeholder substitution",
+    "placeholders": {
+      "user": {
+        "content": "$1",
+        "example": "World"
+      }
+    }
+  }
+}
